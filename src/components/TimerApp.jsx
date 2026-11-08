@@ -1,7 +1,7 @@
 import {useState} from "react"
-import {useSettings} from "./useSettings"
+import { useSettings } from "../hooks/useSettings"
 
-import {Settings} from "./settings"
+import Settings from "./SettingsModal"
 function SimplePomodoro() {
 
   const {settings, updateSettings} = useSettings();

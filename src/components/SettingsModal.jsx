@@ -1,30 +1,6 @@
-function SettingsRowToogle({ name, value, onToogle }) {
-  return (
-    <div className="flex items-center justify-between">
-      <p>{name}</p>
-      <input 
-        type="checkbox" 
-        onChange={() => onToogle()}
-        checked={value}
-      />
-    </div>
-  )
-}
-function SettingsRowValue({name, value, onToogleValue}) {
-  return (
-    <div>
-      <p>{name}</p>
-      <input
-        type="number"
-        max="60"
-        min="1"
-        value={value}
-        onChange={() => onToogleValue()}
-      />
-    </div>
-  )
-}
-export function Settings({
+import SettingsRowTogle from "./SettingsRowTogle"
+import SettingsRowValue from "./SettingsRowValue"
+export default function Settings({
   settings,
   issettingsopen,
   onUpdateSetting
@@ -38,42 +14,42 @@ export function Settings({
         </button>
       </div>
       <div>
-        <SettingsRowToogle
+        <SettingsRowTogle
           name="Dark mode" 
           value={settings.mode}
-          onToogle={(val) => onUpdateSetting("mode", val)}
+          onTogle={(val) => onUpdateSetting("mode", val)}
         />
         <SettingsRowValue
           name="Focus length"
           value={settings.focus}
-          onToogleValue={(val)=>onUpdateSetting("focus", val)}
+          onTogleValue={(val)=>onUpdateSetting("focus", val)}
         />
         <SettingsRowValue
           name="Pomodoros until long break"
           value={settings.until}
-          onToogleValue={(val)=>onUpdateSetting("until", val)}
+          onTogleValue={(val)=>onUpdateSetting("until", val)}
         />
         <SettingsRowValue
           name="Short break length"
           value={settings.short}
-          onToogleValue={(val)=>onUpdateSetting("short", val)}
+          onTogleValue={(val)=>onUpdateSetting("short", val)}
         />
         <SettingsRowValue
           name="Long break length"
           value={settings.long}
-          onToogleValue={(val)=>onUpdateSetting("long", val)}
+          onTogleValue={(val)=>onUpdateSetting("long", val)}
         />
-        <SettingsRowToogle
+        <SettingsRowTogle
           name="Auto resume timer" 
           value={settings.resume}
-          onToogle={(val) => onUpdateSetting("resume", val)}
+          onTogle={(val) => onUpdateSetting("resume", val)}
         />
-        <SettingsRowToogle
+        <SettingsRowTogle
           name="Sound" 
           value={settings.sound}
-          onToogle={(val) => onUpdateSetting("sound", val)}
+          onTogle={(val) => onUpdateSetting("sound", val)}
         />
-        <SettingsRowToogle
+        <SettingsRowTogle
           name="Notifications" 
           value={settings.notifications}
           onToogle={(val) => onUpdateSetting("notifications", val)}

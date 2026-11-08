@@ -14,7 +14,7 @@ function saveToStorage(obj) {
   localStorage.setItem("pomodoro-settings", JSON.stringify(obj));
 }
 
-export default function useSettings() {
+export function useSettings() {
   const [settings, setSettings] = useState(() => {
     try {
       const savedData = localStorage.getItem("pomodoro-settings");
