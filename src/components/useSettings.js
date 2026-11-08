@@ -1,0 +1,41 @@
+import {useState, useEffect} from "react"
+const defaultSettings = {
+    mode: false,
+    focus: 25,
+    until: 4,
+    short: 5,
+    long: 15,
+    resume: false,
+    sound: true,
+    notifications: true
+  
+};
+function saveToStorage(obj) {
+  localStorage.setItem("pomodoro-settings", JSON.stringify(obj));
+}
+
+export default function useSettings() {
+  const [settings, setSettings] = useState(() => {
+    try {
+      const savedData = localStorage.getItem("pomodoro-settings");
+      if (!savedData) {
+        return defaultSettings;
+      }
+      const parsedData = JSON.parse(savedData);
+      return {...defaultSettings, ...parsedData};
+    } catch (error) {
+      console.warn(error);
+      return defaultSettings
+    }
+  })
+  function updateSettings(key, value) {
+    setSettings(prev => ({
+      ...prev,
+      [key]: value
+    }))
+  }
+  useEffect(() => {
+    saveToStorage(settings);
+  }, [settings]);
+  return {settings, updateSettings};
+}
