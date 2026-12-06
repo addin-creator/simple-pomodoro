@@ -1,5 +1,6 @@
 import {useState, useEffect} from "react"
 const defaultSettings = {
+    open: true,
     mode: false,
     focus: 25,
     until: 4,

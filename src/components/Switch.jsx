@@ -1,10 +1,4 @@
-import useState from 'react'
-export default function Stepper() {
-  const [isChecked, setIsChecked] = useState(false)
-
-  const handleCheckboxChange = () => {
-    setIsChecked(!isChecked)
-  }
+export default function Switch({value, onTogle}) {
 
   return (
     <>
@@ -12,18 +6,18 @@ export default function Stepper() {
         <div className='relative'>
           <input
             type='checkbox'
-            checked={isChecked}
-            onChange={handleCheckboxChange}
+            checked={value}
+            onChange={(e)=>onTogle(e.target.checked)}
             className='sr-only'
           />
           <div
-            className={`box block h-8 w-14 rounded-full ${
-              isChecked ? 'bg-primary' : 'bg-dark'
+            className={`block h-[20px] w-[34px] rounded-full transition-colors ${
+              value ? 'bg-surfaceToggle-500' : 'bg-surface'
             }`}
           ></div>
           <div
-            className={`absolute left-1 top-1 flex h-6 w-6 items-center justify-center rounded-full bg-white transition ${
-              isChecked ? 'translate-x-full' : ''
+            className={`absolute left-[2px]  top-[2px]  flex h-[16px] w-[16px] items-center justify-center rounded-full bg-background-500 transition-transform shadow ${
+              value ? 'translate-x-[15px]' : 'translate-x-0'
             }`}
           ></div>
         </div>

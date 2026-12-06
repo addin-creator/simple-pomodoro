@@ -1,1 +1,10 @@
 @import "tailwindcss";
+
+@theme {
+  --color-surface: #0000003d;
+  --color-surfaceToggle-500:  #F43F5E;
+  --color-background-500: #FFF2F2;
+  --color-number-input-value-500: #471515;
+  --font-robotoflex: "Roboto Flex", sans-serif;
+  --color-settings: #FFF2F2;
+}

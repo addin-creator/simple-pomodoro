@@ -7,13 +7,14 @@ function SimplePomodoro() {
   const {settings, updateSettings} = useSettings();
   const [isSettingsOpen, setIsSettingsOpen] = useState(true);
   return (
-    <>
+    <div className="relative">
     <Settings
       settings={settings}
-      issettingsopen={isSettingsOpen}
+      isSettingsOpen={isSettingsOpen}
       onUpdateSetting={updateSettings}
+      setIsSettingsOpen={setIsSettingsOpen}
     />
-    </>
+    </div>
   )
 }
 export default SimplePomodoro;
