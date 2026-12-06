@@ -2,7 +2,7 @@
 import { useSettings } from "../hooks/useSettings"
 import { useKeyPress } from "../hooks/useKeyPress"
 import Settings from "./SettingsModal"
-
+import Timer from "./TimerScreen"
 
 function SimplePomodoro() {
 
@@ -19,6 +19,7 @@ function SimplePomodoro() {
         settings={settings}
         onUpdateSetting={updateSettings}
       />
+      <Timer/>
     </div>
   )
 }
