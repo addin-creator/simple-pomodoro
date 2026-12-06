@@ -13,7 +13,7 @@ export default function Settings({
       <div className="flex justify-between px-[24px] py-[27px] ">
         <h1 className="text-number-input-value-500 font-robotoflex font-bold text-2xl">Settings</h1>
         <CloseButton
-          onClose={()=>onUpdateSetting("close", false)}
+          onClose={()=>onUpdateSetting("open", false)}
         />
       </div>
       <div>
