@@ -12,7 +12,11 @@ const defaultSettings = {
   
 };
 function saveToStorage(obj) {
-  localStorage.setItem("pomodoro-settings", JSON.stringify(obj));
+  try {
+    localStorage.setItem("pomodoro-settings", JSON.stringify(obj));
+  } catch(error) {
+    console.warn(error);
+  }
 }
 
 export function useSettings() {

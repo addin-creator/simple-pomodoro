@@ -14,12 +14,14 @@ function SimplePomodoro() {
 
 
   return (
-    <div className="relative">
+    <div className="relative bg-settings">
       <Settings
         settings={settings}
         onUpdateSetting={updateSettings}
       />
-      <Timer/>
+      <Timer
+        value="Focus"
+      />
     </div>
   )
 }

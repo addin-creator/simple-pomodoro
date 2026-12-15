@@ -2,7 +2,7 @@ export default function Chip({value}) {
   return (
   <div className="
     flex
-    bg-settings 
+    bg-back 
     border-[2px] 
     border-number-input-value-500
     justify-center
