@@ -33,14 +33,21 @@ export function useTimer(settings) {
     }
   })
   function updateTimerSettings(key, value) {
-    setTimerSettings(prev=>({
-      ...prev,
-      [key]: value
-    }))
+    if (typeof value === "function") {
+      setTimerSettings(prev=>({
+        ...prev,
+        [key]: value(timerSettings[key])
+      }))
+    } else {
+      setTimerSettings(prev=>({
+        ...prev,
+        [key]: value
+      }))
+    }
   }
   useEffect(() => {
     saveToStorage(timerSettings);
   }, [timerSettings]);
-  return {settings, updateTimerSettings}
+  return {timerSettings, updateTimerSettings}
 
 }

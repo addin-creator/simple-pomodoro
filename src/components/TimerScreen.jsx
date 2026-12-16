@@ -1,5 +1,5 @@
 import Chip from "./Chip"
-export default function Timer({timerSettings, updateTimerSettings}) {
+export default function Timer({timerSettings, TimerLogic}) {
   
   const compute = (timeLeft, value) => {
     if (value==="up") {

@@ -1,4 +1,4 @@
-import {useState, useEffect, useRef} from "react";
+import { useEffect, useRef} from "react";
 
 export function useTimerLogic(
   settings,
@@ -9,10 +9,10 @@ export function useTimerLogic(
   useEffect(() => {
     if (timerSettings.isRunning && timerSettings.timeLeft > 0) {
       intervalRef.current = setInterval(() => {
-        updateTimerSettings("timeLeft", ((timerSettings.timeLeft) => timerSettings.timeLeft-1));
+        updateTimerSettings("timeLeft", (prev) => prev-1);
       }, 1000);
     }
-    else if (timerSettings.timeLeft===0) {
+    else if (timerSettings.timeLeft===0  && timerSettings.isRunning) {
       updateTimerSettings("isRunning", false);
       if (timerSettings.currentMode==="focus") {
         updateTimerSettings("cycleCount", timerSettings.cycleCount+1);
@@ -21,9 +21,14 @@ export function useTimerLogic(
           updateTimerSettings("timeLeft", settings.long);
         } else {
           updateTimerSettings("currentMode", "Short break");
-          updateTimerSetting("timeLeft", settings.short);
+          updateTimerSettings("timeLeft", settings.short);
         }
+      } else if (timerSettings.currentMode==="Long break") {
+        updateTimerSettings("cycleCount", 0);
+        updateTimerSettings("currentMode", "focus");
+        updateTimerSettings("timeLeft", settings.focus);
       } else {
+        updateTimerSettings("currentMode", "focus");
         updateTimerSettings("timeLeft", settings.focus);
       }
     }
@@ -32,7 +37,7 @@ export function useTimerLogic(
         clearInterval(intervalRef.current);
       }
     };
-  }, [isRunning, timeLeft]);
+  }, [timerSettings.isRunning, timerSettings.timeLeft, settings]);
   const toggleTimer = () => {
     updateTimerSettings("isRunning", !timerSettings.isRunning);
   }
@@ -43,7 +48,8 @@ export function useTimerLogic(
     } else if (timerSettings.currentMode==="Short break") {
       updateTimerSettings("timeLeft", settings.short);
     } else {
-      updatetimerSettings("timeLeft", settings.long);
+      updateTimerSettings("timeLeft", settings.long);
     }
   }
+  return {toggleTimer, resetTimer}
 }

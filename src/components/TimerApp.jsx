@@ -2,6 +2,7 @@
 import { useSettings } from "../hooks/useSettings"
 import { useKeyPress } from "../hooks/useKeyPress"
 import { useTimer } from "../hooks/useTimer"
+import { useTimerLogic } from "../hooks/useTimerLogic"
 import Settings from "./SettingsModal"
 import Timer from "./TimerScreen"
 
@@ -22,7 +23,7 @@ function SimplePomodoro() {
       />
       <Timer
         timerSettings={timerSettings}
-        updateTimerSettings={updateTimerSettings}
+        TimerLogic={() => (useTimerLogic(settings, timerSettings, updateTimerSettings))}
       />
     </div>
   )
