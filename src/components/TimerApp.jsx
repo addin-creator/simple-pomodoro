@@ -1,6 +1,7 @@
 
 import { useSettings } from "../hooks/useSettings"
 import { useKeyPress } from "../hooks/useKeyPress"
+import { useTimer } from "../hooks/useTimer"
 import Settings from "./SettingsModal"
 import Timer from "./TimerScreen"
 
@@ -11,7 +12,7 @@ function SimplePomodoro() {
     updateSettings("open", !settings.open)
   };
   useKeyPress(['p'], onKeyPressP);
-
+  const {timerSettings, updateTimerSettings} = useTimer(settings);
 
   return (
     <div className="relative bg-settings">
@@ -20,7 +21,8 @@ function SimplePomodoro() {
         onUpdateSetting={updateSettings}
       />
       <Timer
-        value="Focus"
+        timerSettings={timerSettings}
+        updateTimerSettings={updateTimerSettings}
       />
     </div>
   )

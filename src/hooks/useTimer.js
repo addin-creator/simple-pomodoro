@@ -1,8 +1,46 @@
 import {useState, useEffect} from "react";
 
-export default function useTimer(settings, onUpdateSettings) {
 
-  const defaultTimerSettings = {
-    timeLeft: settings.
+function saveToStorage(obj) {
+  try {
+    localStorage.setItem("pomodoro-timer-values", JSON.stringify(obj));
+
+  } catch(error) {
+    console.warn(error);
   }
+}
+
+export function useTimer(settings) {
+  const defaultTimerSettings = { 
+    currentMode: "focus",
+    isRunning: false,
+    timeLeft: settings.focus,
+    cycleCount: 0,
+    isMenuOpen: false,
+  };
+  const [timerSettings, setTimerSettings] = useState(()=>
+  {
+    try {
+      const savedData = localStorage.getItem("pomodoro-timer-values");
+      if (!savedData) {
+        return defaultTimerSettings;
+      }
+      const parsedData = JSON.parse(savedData);
+      return {...defaultTimerSettings, ...parsedData};
+    } catch (error) {
+      console.warn(error);
+      return defaultTimerSettings
+    }
+  })
+  function updateTimerSettings(key, value) {
+    setTimerSettings(prev=>({
+      ...prev,
+      [key]: value
+    }))
+  }
+  useEffect(() => {
+    saveToStorage(timerSettings);
+  }, [timerSettings]);
+  return {settings, updateTimerSettings}
+
 }

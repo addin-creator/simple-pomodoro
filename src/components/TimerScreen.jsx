@@ -1,20 +1,20 @@
 import Chip from "./Chip"
-export default function Timer({value, time, settings, onUpdateSettings}) {
-  const timeLeft = 607;
-  let upValue = "0";
-  let upValue1 = "0";
-  let downValue = "0";
-  const compute = () => {
-    upValue = Math.trunc(417 / 60).toString();
-    upValue = (upValue.length===1) ? "0"+ upValue : upValue;
-    downValue = (timeLeft % 60).toString();
-    downValue = (downValue.length===1) ? "0"+downValue : downValue;
+export default function Timer({timerSettings, updateTimerSettings}) {
+  
+  const compute = (timeLeft, value) => {
+    if (value==="up") {
+      const res = Math.trunc(timeLeft/60).toString();
+      return (res.length===1) ? "0"+res : res
+    } else {
+      const res = Math.trunc(timeLeft%60).toString();
+      return (res.length===1) ? "0"+res : res
+    }
   }
-  compute()
+
   return (
     <div className="flex flex-col justify-center items-center">
       <Chip
-        value={value}
+        value={timerSettings.currentMode}
       />
       <div className="
           flex 
@@ -22,8 +22,8 @@ export default function Timer({value, time, settings, onUpdateSettings}) {
           text-number-input-value-500 
           text-[256px]
           font-robotoflex">
-        <p className="leading-none">{upValue}</p>
-        <p className="leading-none">{downValue}</p>
+        <p className="leading-none">{compute(timerSettings.timeLeft, "up")}</p>
+        <p className="leading-none">{compute(timerSettings.timeLeft, "down")}</p>
       </div>
       <div className="flex justify-between items-center w-[320px]">
         <button className="
