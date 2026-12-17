@@ -16,7 +16,7 @@ function SimplePomodoro() {
   const {timerSettings, updateTimerSettings} = useTimer(settings);
   const {toggleTimer, resetTimer, openMenu} = useTimerLogic(settings, timerSettings, updateTimerSettings);
   return (
-    <div className="relative bg-settings">
+    <div data-mode={timerSettings.currentMode} className="relative bg-settings">
       <Settings
         settings={settings}
         onUpdateSetting={updateSettings}

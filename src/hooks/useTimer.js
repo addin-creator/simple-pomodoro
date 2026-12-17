@@ -36,7 +36,7 @@ export function useTimer(settings) {
     if (typeof value === "function") {
       setTimerSettings(prev=>({
         ...prev,
-        [key]: value(timerSettings[key])
+        [key]: value(prev[key])
       }))
     } else {
       setTimerSettings(prev=>({

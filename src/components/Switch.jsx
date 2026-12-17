@@ -13,7 +13,7 @@ export default function Switch({value, onTogle, color}) {
           <div
             data-mode={color}
             className={`block h-[20px] w-[34px] rounded-full transition-colors ${
-              value ? 'bg-surfaceToggle-500' : 'bg-surfaceUsual'
+              value ? 'bg-surfaceToggle-500' : 'bg-surface'
             }`}
           ></div>
           <div

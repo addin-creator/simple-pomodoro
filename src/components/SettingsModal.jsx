@@ -10,7 +10,7 @@ export default function Settings({
     return null;
   }
   return (
-    <div data-mode={timerSettings.currentMode}className="w-[444px] h-[610px] bg-settings rounded-3xl flex-col shadow-md absolute top-10 left-10">
+    <div data-mode={timerSettings.currentMode} className="w-[444px] h-[610px] bg-settings rounded-3xl flex-col shadow-md absolute top-10 left-10">
       <div className="flex justify-between px-[24px] py-[27px] ">
         <h1 data-mode={timerSettings.currentMode} className="text-number-input-value-500 font-robotoflex font-bold text-2xl">Settings</h1>
         <CloseButton

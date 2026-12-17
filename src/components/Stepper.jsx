@@ -9,7 +9,10 @@ export default function Stepper({value, onTogle, color}) {
           min="1"
           step="1"
           value={value} 
-          onChange={(e) => onTogle(e.target.value)}
+          onChange={(e) => {
+            const val = Math.max(1, Math.min(60, Number(e.target.value)));
+            onTogle(String(val));
+          }}
           className="w-[66px] h-[40px] leading-[1.65] block p-0 m-0 pl-[20px]  border border-r-0 border-[#00000026] focus:outline-none [-moz-appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none font-robotoflex text-number-input-value-500 text-base rounded-l-lg text-center"
         />
         <div className="flex flex-col border-y border-l-0 border-[#00000026] rounded-r-lg overflow-hidden h-[40px]">
