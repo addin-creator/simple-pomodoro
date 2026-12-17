@@ -7,9 +7,9 @@ export default function Chip({value}) {
     border-number-input-value-500
     justify-center
     items-center
-    w-[136px]
-    h-[48px]
     rounded-full
+    py-[9px]
+    px-[16px]
     "
     data-mode={value}
   >
@@ -29,6 +29,7 @@ export default function Chip({value}) {
     <p 
       data-mode={value}
       className="
+      ml-[8px]
       font-robotoflex
       text-number-input-value-500 
       font-medium 
