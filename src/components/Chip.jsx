@@ -11,14 +11,23 @@ export default function Chip({value}) {
     h-[48px]
     rounded-full
     "
-
+    data-mode={value}
   >
+  { value==="Focus" ?
     <img 
-    alt="brain icon" 
-    src="./ph_brain-fill.svg"
-    className="w-[32px] h-[32px]"
+      alt="brain icon" 
+      src="./ph_brain-fill.svg"
+      className="w-[32px] h-[32px]"
     />
+    :
+    <img
+      alt="coffee icon"
+      src="./ph_coffee.svg"
+      className="w-[32px] h-[32px]"
+    />
+  }
     <p 
+      data-mode={value}
       className="
       font-robotoflex
       text-number-input-value-500 

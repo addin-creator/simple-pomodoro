@@ -1,11 +1,30 @@
 @import "tailwindcss";
 
 @theme {
-  --color-surface: #0000003d;
-  --color-surfaceToggle-500:  #F43F5E;
-  --color-background-500: #FFF2F2;
-  --color-number-input-value-500: #471515;
+  --color-surface: #0000003D;
+
   --font-robotoflex: "Roboto Flex", sans-serif;
+}
+[data-mode="Focus"] {
+  --color-surfaceToggle-500:  #F43F5E;
+  --color-number-input-value-500: #471515;
   --color-settings: #FFF2F2;
   --color-back: #ffd9d9;
+  --color-button: #ff7c7c;
+  --color-surfaceUsual:  
 }
+[data-mode="Short Break"] {
+  --color-surfaceToggle-500: #10B981;
+  --color-number-input-value-500: #14401D;
+  --color-settings: #F2FFF5;
+  --color-back: #DAFAE0;
+  --color-button: #8CE8A1;
+}
+[data-mode="Long Break"] {
+  --color-surfaceToggle-500: #3BB2F6;
+  --color-number-input-value-500: #153047;
+  --color-settings: #F2F9FF;
+  --color-back: #D9EEFF;
+  --color-button: #3BCAFF;
+}
+

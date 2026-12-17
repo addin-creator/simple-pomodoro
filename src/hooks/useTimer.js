@@ -12,9 +12,9 @@ function saveToStorage(obj) {
 
 export function useTimer(settings) {
   const defaultTimerSettings = { 
-    currentMode: "focus",
+    currentMode: "Focus",
     isRunning: false,
-    timeLeft: settings.focus,
+    timeLeft: settings.focus*60,
     cycleCount: 0,
     isMenuOpen: false,
   };

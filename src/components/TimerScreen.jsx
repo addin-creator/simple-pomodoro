@@ -1,5 +1,5 @@
 import Chip from "./Chip"
-export default function Timer({timerSettings, TimerLogic}) {
+export default function Timer({timerSettings, toggleTimer, resetTimer, openMenu}) {
   
   const compute = (timeLeft, value) => {
     if (value==="up") {
@@ -16,50 +16,67 @@ export default function Timer({timerSettings, TimerLogic}) {
       <Chip
         value={timerSettings.currentMode}
       />
-      <div className="
+      <div 
+        data-mode={timerSettings.currentMode}
+        className="
           flex 
           flex-col
           text-number-input-value-500 
           text-[256px]
           font-robotoflex">
-        <p className="leading-none">{compute(timerSettings.timeLeft, "up")}</p>
-        <p className="leading-none">{compute(timerSettings.timeLeft, "down")}</p>
+        <p className={`leading-none ${timerSettings.isRunning ? "font-extrabold" : ""}`}>{compute(timerSettings.timeLeft, "up")}</p>
+        <p className={`leading-none ${timerSettings.isRunning ? "font-extrabold" : ""}`}>{compute(timerSettings.timeLeft, "down")}</p>
       </div>
       <div className="flex justify-between items-center w-[320px]">
-        <button className="
+        <button
+            data-mode={timerSettings.currentMode}
+            className="
             w-[80px] 
             h-[80px] 
             p-[24px] 
             rounded-3xl
             bg-back
-            ">
+            "
+            onClick={openMenu}
+            >
           <img 
             alt="menu"
             src="./ph_dots-three-outline-fill.svg"
           />
         </button>
         <button
+            data-mode={timerSettings.currentMode}
             className="
             w-[128px]
             h-[96px]
             py-[32px]
             px-[48px]
             rounded-4xl
-            bg-[#ff7c7c]
+            bg-button
             "
+            onClick={toggleTimer}
           >
-          <img
-            alt="play"
-            src="ph_play-fill.svg"
-          />
+          {timerSettings.isRunning ?  
+            <img
+              alt="pause"
+              src="./ph_pause-fill.svg"
+            />
+            :
+            <img
+              alt="play"
+              src="./ph_play-fill.svg"
+            />
+            }
         </button>
-        <button 
+        <button
+          data-mode={timerSettings.currentMode}
           className="
           w-[80px]
           h-[80px]
           p-[24px]
           bg-back
-          rounded-3xl">
+          rounded-3xl"
+          onClick={resetTimer}>
           <img
             alt="skip phase"
             src="./ph_fast-forward-fill.svg"

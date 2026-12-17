@@ -7,23 +7,26 @@ import Settings from "./SettingsModal"
 import Timer from "./TimerScreen"
 
 function SimplePomodoro() {
-
+  
   const {settings, updateSettings} = useSettings();
   const onKeyPressP = () => {
     updateSettings("open", !settings.open)
   };
   useKeyPress(['p'], onKeyPressP);
   const {timerSettings, updateTimerSettings} = useTimer(settings);
-
+  const {toggleTimer, resetTimer, openMenu} = useTimerLogic(settings, timerSettings, updateTimerSettings);
   return (
     <div className="relative bg-settings">
       <Settings
         settings={settings}
         onUpdateSetting={updateSettings}
+        timerSettings={timerSettings}
       />
       <Timer
         timerSettings={timerSettings}
-        TimerLogic={() => (useTimerLogic(settings, timerSettings, updateTimerSettings))}
+        toggleTimer={toggleTimer}
+        resetTimer={resetTimer}
+        openMenu={openMenu}
       />
     </div>
   )

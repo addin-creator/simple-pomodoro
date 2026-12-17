@@ -14,22 +14,22 @@ export function useTimerLogic(
     }
     else if (timerSettings.timeLeft===0  && timerSettings.isRunning) {
       updateTimerSettings("isRunning", false);
-      if (timerSettings.currentMode==="focus") {
+      if (timerSettings.currentMode==="Focus") {
         updateTimerSettings("cycleCount", timerSettings.cycleCount+1);
         if (timerSettings.cycleCount===settings.until) {
-          updateTimerSettings("currentMode", "Long break");
-          updateTimerSettings("timeLeft", settings.long);
+          updateTimerSettings("currentMode", "Long Break");
+          updateTimerSettings("timeLeft", settings.long*60);
         } else {
-          updateTimerSettings("currentMode", "Short break");
-          updateTimerSettings("timeLeft", settings.short);
+          updateTimerSettings("currentMode", "Short Break");
+          updateTimerSettings("timeLeft", settings.short*60);
         }
-      } else if (timerSettings.currentMode==="Long break") {
+      } else if (timerSettings.currentMode==="Long Break") {
         updateTimerSettings("cycleCount", 0);
-        updateTimerSettings("currentMode", "focus");
-        updateTimerSettings("timeLeft", settings.focus);
+        updateTimerSettings("currentMode", "Focus");
+        updateTimerSettings("timeLeft", settings.focus*60);
       } else {
-        updateTimerSettings("currentMode", "focus");
-        updateTimerSettings("timeLeft", settings.focus);
+        updateTimerSettings("currentMode", "Focus");
+        updateTimerSettings("timeLeft", settings.focus*60);
       }
     }
     return () => {
@@ -43,13 +43,16 @@ export function useTimerLogic(
   }
   const resetTimer = () => {
     updateTimerSettings("isRunning", false)
-    if (timerSettings.currentMode==="focus") {
-      updateTimerSettings("timeLeft", settings.focus);
-    } else if (timerSettings.currentMode==="Short break") {
-      updateTimerSettings("timeLeft", settings.short);
+    if (timerSettings.currentMode==="Focus") {
+      updateTimerSettings("timeLeft", settings.focus*60);
+    } else if (timerSettings.currentMode==="Short Break") {
+      updateTimerSettings("timeLeft", settings.short*60);
     } else {
-      updateTimerSettings("timeLeft", settings.long);
+      updateTimerSettings("timeLeft", settings.long*60);
     }
   }
-  return {toggleTimer, resetTimer}
+  const openMenu = () => {
+    updateTimerSettings("isMenuOpen", !timerSettings.isMenuOpen)
+  }
+  return {toggleTimer, resetTimer, openMenu}
 }

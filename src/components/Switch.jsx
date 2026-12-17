@@ -1,4 +1,4 @@
-export default function Switch({value, onTogle}) {
+export default function Switch({value, onTogle, color}) {
 
   return (
     <>
@@ -11,12 +11,14 @@ export default function Switch({value, onTogle}) {
             className='sr-only'
           />
           <div
+            data-mode={color}
             className={`block h-[20px] w-[34px] rounded-full transition-colors ${
-              value ? 'bg-surfaceToggle-500' : 'bg-surface'
+              value ? 'bg-surfaceToggle-500' : 'bg-surfaceUsual'
             }`}
           ></div>
           <div
-            className={`absolute left-[2px]  top-[2px]  flex h-[16px] w-[16px] items-center justify-center rounded-full bg-background-500 transition-transform shadow ${
+            data-mode={color}
+            className={`absolute left-[2px]  top-[2px]  flex h-[16px] w-[16px] items-center justify-center rounded-full bg-settings transition-transform shadow ${
               value ? 'translate-x-[15px]' : 'translate-x-0'
             }`}
           ></div>
